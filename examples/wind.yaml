@@ -1,0 +1,21 @@
+model: ../samples/simple_car.stl
+units: m              # m, cm or mm
+front: "-x"           # direction the nose points in the file
+up: "+z"
+ground_clearance: 0.2 # metres between the lowest point and the ground
+wind:
+  speed: 3.0          # m/s
+  from_deg: 0         # 0 front, 90 right side, 180 rear, 270 left side
+air_temperature_c: 28
+heat_sources:         # points use the model's own coordinates, in metres
+  - name: engine
+    point: [0.8, 0.0, 0.52]
+    radius: 0.2
+    power_w: 3000     # an assumed figure; change to suit your case
+probes:
+  - [0.3, 0.0, 0.3]   # behind the grille
+  - [1.32, 0.0, 0.85] # vent gap at the back of the hood
+quality: coarse       # coarse, medium or fine
+iterations: 1500      # used when there is wind
+duration_s: 20        # used for still air: seconds of real time to simulate
+cores: 1              # more cores run the solver in parallel (needs an MPI-enabled OpenFOAM)
